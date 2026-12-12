@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Crumb Wall — every crumb bricks the cell behind you</title>
+<meta name="description" content="A maze game where every breadcrumb you drop permanently bricks up the cell behind you, while a scent moth hunts your trail to the red EXIT door.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23c6503a'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23ffb63d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>CRUMB WALL</h1>
+        <p>Every crumb you drop <strong>bricks the cell behind you</strong>. Reach the red EXIT before the moth follows your scent.</p>
+      </div>
+    </div>
+    <div class="level-badge">
+      <span id="levelLabel">LEVEL 1 / 3</span>
+      <strong id="levelName">The Pantry</strong>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-card">
+      <div class="board-wrap">
+        <canvas id="board" width="920" height="620" aria-label="Crumb Wall maze"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="overlayTitle">Crumb Wall</h2>
+            <p id="overlayText">Walk with WASD / arrows or click a corridor. Press SPACE to drop a crumb: when you step away, that cell seals into brick — great for stopping the moth, terrible if it was your only road back.</p>
+            <div id="overlayStats" class="overlay-stats"></div>
+            <button id="overlayButton" type="button">Start level 1</button>
+          </div>
+        </div>
+      </div>
+      <div id="message" class="message info" role="status">Find the red EXIT door.</div>
+      <div class="rule-strip">
+        <span><kbd>Space</kbd> crumb → brick behind you</span>
+        <span><kbd>B</kbd> smash a brick</span>
+        <span>Jam jars in dead ends refill crumbs</span>
+        <span>Caught = +10s and a heart</span>
+        <span>A crumb that would wall you in is refused</span>
+        <span>3 levels · timed &amp; counted run</span>
+      </div>
+      <div class="touch-pad" aria-label="Touch controls">
+        <div class="pad-grid">
+          <span></span><button type="button" data-dir="up" aria-label="Move up">▲</button><span></span>
+          <button type="button" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" data-dir="down" aria-label="Move down">▼</button>
+          <button type="button" data-dir="right" aria-label="Move right">▶</button>
+        </div>
+        <button id="touchCrumb" type="button" class="crumb-button">● Drop crumb</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="run-card">
+        <div class="run-head">
+          <span>RUN TIME</span>
+          <strong id="runTime">00:00.0</strong>
+        </div>
+        <div class="counters">
+          <div class="counter crumb-count"><span>● Crumbs left</span><strong id="crumbsLeft">10</strong></div>
+          <div class="counter brick-count"><span>▦ Bricks sealed</span><strong id="bricksSealed">0</strong></div>
+          <div class="counter"><span>Steps</span><strong id="steps">0</strong></div>
+          <div class="counter"><span>Jam jars</span><strong id="jams">0 / 3</strong></div>
+          <div class="counter"><span>Score</span><strong id="score">0</strong></div>
+          <div class="counter"><span>Hearts</span><strong id="hearts">♥♥♥</strong></div>
+        </div>
+        <div id="mothMeter" class="moth-meter safe">
+          <span>🦋 Moth distance</span><strong id="mothDistance">far away</strong>
+        </div>
+      </section>
+
+      <section class="map-card">
+        <div class="map-head">
+          <span>MAP — fills as you walk</span>
+          <strong id="mapPercent">1%</strong>
+        </div>
+        <canvas id="minimap" width="300" height="152" aria-label="Explored map"></canvas>
+        <div class="map-legend">
+          <span><i class="dot seen"></i>explored</span>
+          <span><i class="dot trail"></i>your trail</span>
+          <span><i class="dot brick"></i>sealed brick</span>
+          <span><i class="dot exit"></i>EXIT</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="crumbButton" type="button" class="primary">● Drop crumb <kbd>Space</kbd></button>
+        <button id="smashButton" type="button">Smash brick <kbd>B</kbd> · <span id="smashesLeft">2</span> left</button>
+        <div class="action-row">
+          <button id="restartButton" type="button">Restart <kbd>R</kbd></button>
+          <button id="pauseButton" type="button">Pause <kbd>P</kbd></button>
+          <button id="muteButton" type="button">Sound <kbd>M</kbd></button>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
